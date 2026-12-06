@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0b0e14;
+    color: #e2e8f0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes threatPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.25), 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 22px 2px rgba(239, 68, 68, 0.35), 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+@keyframes radarBlink {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-threat-pulse {
+  animation: threatPulse 2.4s ease-in-out infinite;
+}
+
+.animate-radar-blink {
+  animation: radarBlink 1.8s ease-in-out infinite;
+}
+
+.scanline-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: 28%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(239, 68, 68, 0.06), transparent);
+  animation: scanSweep 6s linear infinite;
+}
+
+.noir-folder {
+  background: linear-gradient(180deg, #161d2b 0%, #101520 100%);
+  border: 1px solid #28354d;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.noir-glass {
+  background: linear-gradient(165deg, rgba(22, 29, 43, 0.92) 0%, rgba(12, 16, 26, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+}
+
+.noir-backdrop {
+  background-color: #080b11;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(220, 38, 38, 0.17), transparent 42%),
+    radial-gradient(circle at 85% 75%, rgba(245, 158, 11, 0.13), transparent 45%),
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.corkboard-grid {
+  background-color: #10141d;
+  background-image: radial-gradient(#263248 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-threat-pulse,
+  .animate-radar-blink,
+  .scanline-panel::after {
+    animation: none !important;
+  }
+}

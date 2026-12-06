@@ -1,0 +1,19 @@
+{
+  "name": "red-flag-aml-casefiles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Red Flag: AML Casefiles — Full-stack adaptive AML & KYC compliance detective game",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "build": "npm run build --workspace=client",
+    "test": "npm test --workspace=server",
+    "start": "npm start --workspace=server"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

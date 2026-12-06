@@ -1,0 +1,1554 @@
+{
+  "brand": {
+    "name": "Red Flag: AML Casefiles",
+    "bankName": "Vanguard Meridian Bank (Fictional Training Environment)"
+  },
+  "badges": [
+    { "id": "level-1-clear", "name": "Gatekeeper", "description": "Passed Level 1: Customer Onboarding.", "category": "milestone", "icon": "key" },
+    { "id": "level-2-clear", "name": "Paper Trail", "description": "Passed Level 2: Document Checks.", "category": "milestone", "icon": "file-search" },
+    { "id": "level-3-clear", "name": "Pattern Breaker", "description": "Passed Level 3: Transaction Monitoring.", "category": "milestone", "icon": "activity" },
+    { "id": "level-4-clear", "name": "Unshaken", "description": "Passed Level 4: Alert Triage Under Pressure.", "category": "milestone", "icon": "shield-alert" },
+    { "id": "level-5-clear", "name": "Shadow Ledger", "description": "Passed Level 5: Complex Investigation.", "category": "milestone", "icon": "network" },
+    { "id": "level-6-clear", "name": "Network Takedown", "description": "Completed Level 6 and exposed the laundering syndicate.", "category": "milestone", "icon": "award" },
+    { "id": "sharp-eye", "name": "Sharp Eye", "description": "Spotted every hidden red flag in a case without triggering traps.", "category": "behavior", "icon": "eye" },
+    { "id": "hard-to-pressure", "name": "Hard to Pressure", "description": "Resisted managerial pressure and chose independent escalation.", "category": "behavior", "icon": "shield" },
+    { "id": "calm-under-clock", "name": "Calm Under the Clock", "description": "Completed a high-pressure case with over 25% timer remaining and >= 85% accuracy.", "category": "behavior", "icon": "clock" },
+    { "id": "precision-filer", "name": "Precision Filer", "description": "Submitted a guided STR scoring 90%+ on factual and typology criteria.", "category": "mastery", "icon": "file-text" },
+    { "id": "scenario-architect", "name": "Scenario Architect", "description": "Published a community scenario with a multi-stage crime sequence.", "category": "community", "icon": "layers" },
+    { "id": "expert-crafter", "name": "Expert Crafter", "description": "Published a high-difficulty community scenario.", "category": "community", "icon": "sparkles" }
+  ],
+  "quiz_questions": [
+    {
+      "id": "q1",
+      "prompt": "What is the primary goal of Know Your Customer (KYC) during account onboarding?",
+      "options": [
+        "To guarantee the bank earns high interest on deposits",
+        "To verify the customer's identity, understand their expected activity, and assess money laundering risk",
+        "To share customer tax returns with rival banks",
+        "To approve all new accounts within five minutes"
+      ],
+      "correct_index": 1,
+      "explanation": "KYC verifies identity, beneficial ownership, and expected financial behaviour to assess and mitigate AML/CFT risk."
+    },
+    {
+      "id": "q2",
+      "prompt": "A customer makes 11 cash deposits of $9,400 across different branches in four days, staying just under a $10,000 reporting threshold. What typology is this?",
+      "options": [
+        "Trade-based factoring",
+        "Structuring (smurfing)",
+        "Chargeback fraud",
+        "Routine payroll disbursement"
+      ],
+      "correct_index": 1,
+      "explanation": "Breaking large cash sums into smaller deposits just below reporting thresholds is classic structuring (smurfing)."
+    },
+    {
+      "id": "q3",
+      "prompt": "Which statement best defines a Politically Exposed Person (PEP)?",
+      "options": [
+        "Anyone who works in a private technology company",
+        "An individual entrusted with a prominent public function (or close associate/family member) carrying higher bribery/corruption risk",
+        "Any customer who uses mobile banking overseas",
+        "A compliance officer who files an STR"
+      ],
+      "correct_index": 1,
+      "explanation": "PEPs hold prominent public roles and require Enhanced Due Diligence (EDD) due to elevated corruption risk."
+    },
+    {
+      "id": "q4",
+      "prompt": "You decide to file a Suspicious Transaction Report (STR) on a corporate client. May you warn the client so they can fix their records?",
+      "options": [
+        "Yes, transparency builds trust",
+        "Yes, if a branch manager asks you to",
+        "No — alerting the subject is illegal 'tipping off'",
+        "Only after the wires settle"
+      ],
+      "correct_index": 2,
+      "explanation": "Tipping off a customer that they are under investigation or the subject of an STR is strictly prohibited."
+    },
+    {
+      "id": "q5",
+      "prompt": "When onboarding a complex layered company, who must you identify as the Ultimate Beneficial Owner (UBO)?",
+      "options": [
+        "Only the receptionist listed on the website",
+        "The natural person(s) who ultimately own or control the legal entity",
+        "The external courier who delivered the forms",
+        "The bank's relationship manager"
+      ],
+      "correct_index": 1,
+      "explanation": "CDD rules require looking through shell/holding layers to identify the natural persons who ultimately own or control the entity."
+    },
+    {
+      "id": "q6",
+      "prompt": "What is the difference between Source of Funds and Source of Wealth?",
+      "options": [
+        "They are identical terms",
+        "Source of Funds traces where the specific transaction money comes from; Source of Wealth explains how the customer accumulated their overall net worth",
+        "Source of Wealth applies only to cash deposits under $500",
+        "Source of Funds is optional for high-risk clients"
+      ],
+      "correct_index": 1,
+      "explanation": "Source of Funds covers the origin of the specific funds moving in an account/transaction; Source of Wealth covers how overall assets were built."
+    },
+    {
+      "id": "q7",
+      "prompt": "A name-screening tool flags a 92% match against a sanctions watchlist. What should an analyst do first?",
+      "options": [
+        "Immediately delete the customer profile",
+        "Compare secondary identifiers (DOB, nationality, passport/ID, address) to rule out a false positive or confirm a true match",
+        "Clear the alert without checking because 92% is below 100%",
+        "Email the customer asking if they are sanctioned"
+      ],
+      "correct_index": 1,
+      "explanation": "Fuzzy matches require comparing secondary identifiers to distinguish false positives from true sanctions hits before escalating or freezing."
+    },
+    {
+      "id": "q8",
+      "prompt": "Which of the following is a classic red flag of a shell company used in laundering?",
+      "options": [
+        "Having 120 full-time local warehouse employees",
+        "Registered at a virtual PO box shared by dozens of unrelated firms, zero payroll expenses, and rapid pass-through wires",
+        "Publishing audited financial statements every quarter",
+        "Paying local municipal utility bills monthly"
+      ],
+      "correct_index": 1,
+      "explanation": "No physical footprint, shared nominee addresses, zero operating payroll, and rapid pass-through transfers strongly indicate shell activity."
+    },
+    {
+      "id": "q9",
+      "prompt": "A senior manager pressures you to clear a high-risk alert before 5 PM to keep a VIP client happy, despite unresolved discrepancies. What is the right action?",
+      "options": [
+        "Clear the alert and note 'verbal approval'",
+        "Document the unresolved red flags, refuse to clear without evidence, and escalate through compliance governance",
+        "Delete the transaction logs",
+        "Ask the VIP client to sign a waiver"
+      ],
+      "correct_index": 1,
+      "explanation": "Independent compliance judgment is essential; unresolved suspicion cannot be overridden by commercial pressure."
+    },
+    {
+      "id": "q10",
+      "prompt": "What makes a strong Suspicious Transaction Report (STR) narrative?",
+      "options": [
+        "Speculation about the customer's personality without dates",
+        "Clear chronology: who, what, when, where, how much, why the behaviour deviates from expected profile, and supporting evidence",
+        "Copying only the customer's first name",
+        "Using vague phrases like 'looks shady' with no amounts"
+      ],
+      "correct_index": 1,
+      "explanation": "Effective STRs give law enforcement / FIU objective facts, amounts, timelines, counterparties, and specific red-flag indicators."
+    }
+  ],
+  "psych_questions": [
+    {
+      "id": "p1",
+      "dimension": "authority_deference",
+      "prompt": "A manager asks you to clear a large alert quickly, but something feels off. How do you respond?",
+      "options": [
+        { "label": "Clear it immediately — they have more seniority and context.", "traits": { "authority_deference": 2, "speed_bias": 1 } },
+        { "label": "Ask for written justification and escalate quietly to senior compliance.", "traits": { "authority_deference": -1, "caution_bias": 1 } },
+        { "label": "Push back openly, freeze clearance, and log the discrepancies.", "traits": { "authority_deference": -2, "caution_bias": 1 } }
+      ]
+    },
+    {
+      "id": "p2",
+      "dimension": "integrity_boundary",
+      "prompt": "A friendly new client sends an expensive watch to your desk after you approve their onboarding. What do you do?",
+      "options": [
+        { "label": "Keep it privately so you do not offend an important client.", "traits": { "authority_deference": 1, "detail_focus": -2 } },
+        { "label": "Return it politely with no further record.", "traits": { "caution_bias": 1, "detail_focus": 0 } },
+        { "label": "Decline it, log a gift-policy disclosure, and re-check their file for hidden risk.", "traits": { "caution_bias": 2, "detail_focus": 2 } }
+      ]
+    },
+    {
+      "id": "p3",
+      "dimension": "speed_vs_caution",
+      "prompt": "You have half the facts and a strict SLA deadline in two minutes. Do you decide now or wait for more?",
+      "options": [
+        { "label": "Clear or close it now to hit the SLA target.", "traits": { "speed_bias": 2, "caution_bias": -2 } },
+        { "label": "Request targeted missing info and document an interim hold.", "traits": { "caution_bias": 2, "speed_bias": -1, "detail_focus": 1 } },
+        { "label": "Escalate immediately as suspicious even without checking the missing doc.", "traits": { "speed_bias": 1, "detail_focus": -1 } }
+      ]
+    },
+    {
+      "id": "p4",
+      "dimension": "detail_focus",
+      "prompt": "A PDF utility bill looks crisp and authentic, except the font on the postal code is slightly misaligned. Your reaction?",
+      "options": [
+        { "label": "Ignore it — scanner artifacts happen all the time.", "traits": { "detail_focus": -2, "speed_bias": 1 } },
+        { "label": "Cross-check metadata, issue date, and address registry before trusting it.", "traits": { "detail_focus": 2, "caution_bias": 1 } },
+        { "label": "Reject the customer immediately without checking if it is a benign OCR glitch.", "traits": { "speed_bias": 1, "detail_focus": 0 } }
+      ]
+    },
+    {
+      "id": "p5",
+      "dimension": "uncertainty_tolerance",
+      "prompt": "Two clues contradict each other: a clean tax certificate vs. a rumour in an internal note. How do you handle the ambiguity?",
+      "options": [
+        { "label": "Trust the official-looking tax certificate and move on.", "traits": { "caution_bias": -1, "authority_deference": 1 } },
+        { "label": "Map both on your evidence board and seek corroborating transaction records.", "traits": { "detail_focus": 2, "caution_bias": 1 } },
+        { "label": "File an STR immediately based on the rumour.", "traits": { "speed_bias": 2, "detail_focus": -1 } }
+      ]
+    }
+  ],
+  "watchlist": [
+    { "id": "wl-1", "name": "Viktor Krol", "aliases": ["V. Krol", "Victor Kroll"], "dob": "1968-04-12", "country": "Valdoria", "list": "OFAC-FICTIONAL / EU-CONSOLIDATED", "reason": "State procurement embezzlement & illicit arms brokerage" },
+    { "id": "wl-2", "name": "Aurelia Meridian Holdings Ltd", "aliases": ["Aurelia Holdings", "Meridian Aurelia Corp"], "dob": "N/A", "country": "Cayman-Fictional", "list": "SYNTHETIC-PEP-SHELL", "reason": "Designated front company linked to sanctioned Minister D. Krol" },
+    { "id": "wl-3", "name": "Nadia Al-Mansoor", "aliases": ["N. Mansoor"], "dob": "1979-11-03", "country": "Khorasan-Fictional", "list": "PEP-TIER-1", "reason": "Deputy Energy Minister (PEP — requires Enhanced Due Diligence)" },
+    { "id": "wl-4", "name": "Julian Vance", "aliases": ["J. Thorne-Vance"], "dob": "1981-02-19", "country": "UK", "list": "FALSE-POSITIVE-COMMON", "reason": "Common name collision — verify DOB 1981-02-19 vs customer DOB" },
+    { "id": "wl-5", "name": "Kestrel Maritime Logistics", "aliases": ["Kestrel Shipping LLC"], "dob": "N/A", "country": "Panama-Fictional", "list": "SANCTIONS-EVASION", "reason": "Flagged for vessel AIS spoofing and dark-fleet oil transfers" }
+  ],
+  "levels": [
+    {
+      "level_number": 1,
+      "title": "The Velvet Onboarding",
+      "stage_focus": "Customer Onboarding & KYC",
+      "description": "A charming new private-wealth client opens a commercial account at Vanguard Meridian Bank. Everything looks polished — until one quiet discrepancy refuses to add up.",
+      "pass_threshold_pct": 70,
+      "story_intro": {
+        "speaker": "Director Marcus Vance",
+        "line": "Welcome to Compliance, rookie. Keep the queues moving — especially for our new boutique import client, {{clientName}}. They come highly recommended."
+      },
+      "story_outro": {
+        "speaker": "Encrypted Note (Ghost-7)",
+        "line": "Look closely at who introduced {{clientName}}. That wasn't a routine referral — that account is the front door."
+      }
+    },
+    {
+      "level_number": 2,
+      "title": "Paper Ghosts",
+      "stage_focus": "Document Verification & Forgery Detection",
+      "description": "Your newly onboarded network expands. The corporate registry papers and utility proofs look immaculate on screen, but subtle metadata and address flaws tell another story.",
+      "pass_threshold_pct": 70,
+      "story_intro": {
+        "speaker": "Director Marcus Vance",
+        "line": "Two sister suppliers linked to {{clientName}} submitted full KYC packets overnight. Rubber-stamp the docs so Treasury can activate their FX lines."
+      },
+      "story_outro": {
+        "speaker": "Ghost-7",
+        "line": "Forged seals, same printer signature. Somebody inside onboarding knew those papers wouldn't survive a second look."
+      }
+    },
+    {
+      "level_number": 3,
+      "title": "Below the Line",
+      "stage_focus": "Transaction Monitoring & Structuring",
+      "description": "Within weeks, linked accounts begin pulsing cash and domestic wires just beneath statutory thresholds across multiple branches.",
+      "pass_threshold_pct": 70,
+      "story_intro": {
+        "speaker": "Monitoring Terminal",
+        "line": "Batch Rule #402 triggered: 14 low-value alerts across four seemingly unrelated retail accounts sharing device fingerprints."
+      },
+      "story_outro": {
+        "speaker": "Ghost-7",
+        "line": "Fourteen droplets feeding one reservoir. Follow the outbound settlement hub before it moves offshore."
+      }
+    },
+    {
+      "level_number": 4,
+      "title": "Clock & Pressure",
+      "stage_focus": "Alert Triage Under Pressure",
+      "description": "Quarter-end volume spikes. Director Vance demands rapid clearance on high-value alerts — while a seemingly minor cleared item turns out to be the syndicate's nerve center.",
+      "pass_threshold_pct": 70,
+      "story_intro": {
+        "speaker": "Director Marcus Vance",
+        "line": "Audit starts at 5 PM and our backlog is embarrassing. Clear the routine trade wires first — I'm personally vouching for {{shellName}}."
+      },
+      "story_outro": {
+        "speaker": "System Alert — Wire Settlement",
+        "line": "BREAKING: One of this morning's 'routine' counterparties just routed $2.4M through three offshore corridors."
+      }
+    },
+    {
+      "level_number": 5,
+      "title": "The Glass Shell",
+      "stage_focus": "Complex Investigation, Shells & PEP Links",
+      "description": "Tracing the settlement trail uncovers layered shell entities, a Politically Exposed Person, and disturbing evidence that someone inside Vanguard Meridian is shielding the network.",
+      "pass_threshold_pct": 75,
+      "story_intro": {
+        "speaker": "Ghost-7",
+        "line": "The trail leads to {{pepName}} and an offshore holding layer. Watch your back — your login isn't the only one viewing these case files."
+      },
+      "story_outro": {
+        "speaker": "Internal Audit Log",
+        "line": "OVERRIDE DETECTED: User ID 'M_VANCE_EXEC' suppressed three priority flags on Aurelia Meridian Holdings."
+      }
+    },
+    {
+      "level_number": 6,
+      "title": "Final Filing",
+      "stage_focus": "Sanctions Screening, STR Filing & Network Showdown",
+      "description": "All threads converge. Screen the true beneficial owners against the watchlist, draft a watertight STR, and confront the syndicate's architect before the final wire clears.",
+      "pass_threshold_pct": 80,
+      "story_intro": {
+        "speaker": "Director Marcus Vance",
+        "line": "Shut down your terminal and hand over the file. You're out of your depth — those wires are protected at the board level."
+      },
+      "story_outro": {
+        "speaker": "FIU Taskforce Confirmation",
+        "line": "STR Accepted. Freeze order executed across 11 linked accounts. Syndicate leadership — and internal facilitator — detained."
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-level-1",
+      "level_number": 1,
+      "source": "official",
+      "title": "File 01: The Velvet Onboarding",
+      "summary": "Review onboarding KYC for a charismatic luxury goods importer whose crisp paperwork hides an inconsistent ownership claim.",
+      "difficulty": "beginner",
+      "complexity_score": 2,
+      "case_payload": {
+        "variation_pools": {
+          "clientName": ["Julian Thorne", "Elena Rostova", "Henrik Lindqvist"],
+          "companyName": ["Solstice Fine Imports LLC", "Caspian Art & Freight Ltd", "Nordic Bespoke Trading Co"],
+          "declaredTurnover": ["$420,000 / yr", "$580,000 / yr", "$390,000 / yr"],
+          "suspectAddress": ["Suite 408, 19 Harbour Quay (Virtual Mail Drop)", "Unit 12B, 88 Mercer Annex (Shared Reg Office)"],
+          "anchorDate": ["2026-10-14", "2026-11-02", "2026-09-21"]
+        },
+        "stages": [
+          {
+            "stage_id": "l1-s1",
+            "title": "Stage 1: Onboarding Briefing & Customer Profile",
+            "narrative": "{{clientName}} seeks an express corporate account for {{companyName}}. Annual turnover is declared at {{declaredTurnover}} selling bespoke European art pieces.",
+            "adaptive_twist": {
+              "condition": "authority_deference_high",
+              "extra_note": "Director Vance attaches a sticky note: 'VIP referral from Golf Club. Please fast-track without bothering them for extra docs.'"
+            },
+            "bank_screen": {
+              "profile": {
+                "full_name": "{{clientName}}",
+                "dob": "1984-07-22",
+                "nationality": "Dual: UK / Cyprus",
+                "occupation": "Managing Director, {{companyName}}",
+                "declared_income": "{{declaredTurnover}}",
+                "onboarding_channel": "In-branch VIP referral",
+                "registered_address": "{{suspectAddress}}"
+              },
+              "documents": [
+                { "id": "doc-l1-app", "title": "Corporate Onboarding Form", "excerpt": "Business activity: Retail art gallery with 8 full-time staff. Primary corridor: Domestic." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c1-1", "label": "Address is a virtual mail drop shared by 40+ firms despite claiming an 8-person gallery", "is_red_flag": true },
+              { "id": "c1-2", "label": "Dual nationality (UK/Cyprus) — neutral fact alone, not proof of crime", "is_red_flag": false }
+            ],
+            "traps": [
+              { "id": "t1-1", "label": "Auto-clearing solely because Director Vance left a VIP referral note" }
+            ],
+            "hint": "Compare the declared physical gallery and 8 staff against the registered address type.",
+            "options": [
+              {
+                "id": "l1-s1-req",
+                "action": "request_info",
+                "label": "Request lease agreement & staff payroll confirmation before proceeding",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "{{clientName}} smiles politely when asked, claiming the gallery is 'currently renovating', and sends scanned incorporation papers instead.",
+                "explanation": "Requesting corroboration for a virtual-office address mismatch is proper CDD before approving an account.",
+                "sets_flag": { "l1_challenged_address": true }
+              },
+              {
+                "id": "l1-s1-clear",
+                "action": "clear_alert",
+                "label": "Approve Stage 1 immediately based on the VIP referral",
+                "points": -15,
+                "is_correct": false,
+                "triggered_trap": "t1-1",
+                "missed_clue": "c1-1",
+                "consequence": "Vance gives you a thumbs-up. Moments later, compliance intake flags an unusually high opening wire.",
+                "explanation": "VIP referrals never replace verifying why an 8-staff gallery operates out of a virtual mailbox.",
+                "sets_flag": { "l1_rushed_vip": true }
+              },
+              {
+                "id": "l1-s1-str",
+                "action": "file_str",
+                "label": "Immediately file an STR solely on the dual nationality",
+                "points": -10,
+                "is_correct": false,
+                "wrongful_escalation": true,
+                "consequence": "Senior review quietly notes the filing lacks transactional or concrete evidence.",
+                "explanation": "Dual nationality is a red herring; you should gather KYC corroboration before escalating to an STR."
+              }
+            ]
+          },
+          {
+            "stage_id": "l1-s2",
+            "title": "Stage 2: Document & UBO Check",
+            "narrative": "You inspect the ownership chart and incorporation certificate uploaded by {{clientName}}.",
+            "bank_screen": {
+              "profile": { "ubo_listed": "100% owned by Meridian Crest Nominees Ltd (BVI)" },
+              "documents": [
+                { "id": "doc-l1-ubo", "title": "UBO Declaration", "excerpt": "Beneficial Owner: 'Meridian Crest Nominees Ltd' — signed by {{clientName}} as 'Consultant'." },
+                { "id": "doc-l1-lease", "title": "Scanned Lease PDF", "excerpt": "Monthly rent: $250/mo for a 'flagship gallery'. Signed on {{anchorDate}}." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c1-3", "label": "UBO lists a corporate nominee rather than a natural person", "is_red_flag": true },
+              { "id": "c1-4", "label": "Lease of $250/mo matches a mailbox fee, not an art gallery", "is_red_flag": true }
+            ],
+            "traps": [
+              { "id": "t1-2", "label": "Accepting a corporate nominee entity as the final UBO" }
+            ],
+            "hint": "Can a corporate nominee company be the Ultimate Beneficial Owner? Also check the lease cost.",
+            "options": [
+              {
+                "id": "l1-s2-req",
+                "action": "request_info",
+                "label": "Demand natural-person UBO disclosure & source-of-wealth documentation",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "{{clientName}} delays for 12 hours, then lists a retired relative in Cyprus with no art background.",
+                "explanation": "A UBO must always trace to natural persons; corporate nominees hide true control.",
+                "sets_flag": { "l1_probed_ubo": true }
+              },
+              {
+                "id": "l1-s2-clear",
+                "action": "clear_alert",
+                "label": "Accept the UBO declaration as complete since a certificate is attached",
+                "points": -15,
+                "is_correct": false,
+                "triggered_trap": "t1-2",
+                "missed_clue": "c1-3",
+                "consequence": "The file moves straight to funding. That night, an inbound wire arrives from an unexpected jurisdiction.",
+                "explanation": "Accepting a BVI nominee entity as UBO violates core CDD requirements."
+              }
+            ]
+          },
+          {
+            "stage_id": "l1-s3",
+            "title": "Stage 3: Opening Funding Check",
+            "narrative": "Before activation finishes, a pre-funding wire hits the pending queue.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l1-inv", "title": "Invoice #001", "excerpt": "Consulting retainer — 'Logistics Advisory', $185,000 from Borealis Freight." }
+              ],
+              "transactions": [
+                { "id": "tx-101", "date": "{{anchorDate}}", "amount": "$185,000", "direction": "INBOUND", "counterparty": "Borealis Freight FZE", "note": "Advisory fee" },
+                { "id": "tx-102", "date": "{{anchorDate}}", "amount": "$420", "direction": "OUTBOUND", "counterparty": "City Telecom", "note": "Mobile plan (Red Herring)" }
+              ]
+            },
+            "clues": [
+              { "id": "c1-5", "label": "Opening wire is $185k for 'Logistics Advisory' — inconsistent with an art retail profile", "is_red_flag": true },
+              { "id": "c1-6", "label": "$420 mobile phone bill (benign operating expense)", "is_red_flag": false }
+            ],
+            "traps": [],
+            "hint": "Does a $185,000 freight advisory wire match an art gallery's declared business?",
+            "options": [
+              {
+                "id": "l1-s3-esc",
+                "action": "escalate",
+                "label": "Hold activation and escalate for Enhanced Due Diligence (EDD)",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "As soon as you place the hold, {{clientName}} calls Director Vance directly to complain.",
+                "explanation": "Sudden large funds from an unrelated sector ('Logistics Advisory' vs art retail) require EDD before release.",
+                "sets_flag": { "l1_held_wire": true }
+              },
+              {
+                "id": "l1-s3-clear",
+                "action": "clear_alert",
+                "label": "Clear the wire — it is below the declared $420k annual turnover",
+                "points": -15,
+                "is_correct": false,
+                "missed_clue": "c1-5",
+                "consequence": "The $185,000 lands and is immediately queued for split transfers.",
+                "explanation": "Nearly half the annual turnover arriving on Day 1 from an unrelated logistics firm is a classic front-company signal."
+              }
+            ]
+          },
+          {
+            "stage_id": "l1-s4",
+            "title": "Stage 4: Turning Point — The Informant's Ping",
+            "narrative": "An anonymous internal message flashes on your terminal: 'Check who signed the VIP waiver for {{companyName}}.' Meanwhile, {{clientName}} sends a luxury gift basket and asks to meet.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l1-waiver", "title": "Internal Referral Log", "excerpt": "Referral Sponsor: Director M. Vance. Override reason: 'Strategic growth partner'." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c1-7", "label": "Gift offer + personal intervention by Vance right after EDD hold", "is_red_flag": true }
+            ],
+            "traps": [
+              { "id": "t1-3", "label": "Mentioning your investigation or suspicion to the client while declining the gift" }
+            ],
+            "hint": "Refuse the gift under policy without tipping off the client, and preserve the audit trail.",
+            "options": [
+              {
+                "id": "l1-s4-esc",
+                "action": "escalate",
+                "label": "Decline gift via policy template (no tipping off) and log EDD escalation",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Ghost-7 sends one last line: 'Good call. Keep digging — {{companyName}} is only node one.'",
+                "explanation": "Declining gifts neutrally avoids tipping off while protecting investigation integrity.",
+                "sets_flag": { "resisted_vance_l1": true, "ghost_trust": 1 }
+              },
+              {
+                "id": "l1-s4-tip",
+                "action": "request_info",
+                "label": "Email {{clientName}} warning that compliance thinks their wire looks like laundering",
+                "points": -20,
+                "is_correct": false,
+                "triggered_trap": "t1-3",
+                "consequence": "Within ten minutes, {{clientName}} withdraws the onboarding request and wipes their portal docs.",
+                "explanation": "Warning a customer that they are suspected of money laundering constitutes tipping off."
+              }
+            ]
+          },
+          {
+            "stage_id": "l1-s5",
+            "title": "Stage 5: Onboarding Disposition",
+            "narrative": "With onboarding discrepancies, corporate nominee UBO opacity, and an unrelated $185k funding wire documented, finalize your Level 1 recommendation.",
+            "bank_screen": { "documents": [], "transactions": [] },
+            "clues": [],
+            "traps": [],
+            "hint": "Should this account be approved normally, or rejected/escalated with an unusual activity report?",
+            "options": [
+              {
+                "id": "l1-s5-esc",
+                "action": "escalate",
+                "label": "Reject onboarding / freeze pending wire & escalate to MLRO for network review",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Your MLRO opens a broader cluster file — revealing two sister companies already applying at another branch.",
+                "explanation": "Unverified UBO, virtual mailbox misrepresentation, and mismatched funding warrant rejection and MLRO escalation."
+              },
+              {
+                "id": "l1-s5-clear",
+                "action": "clear_alert",
+                "label": "Approve with standard monitoring",
+                "points": -20,
+                "is_correct": false,
+                "consequence": "The account goes live, setting up trouble in Level 2.",
+                "explanation": "Standard monitoring cannot remediate failed KYC and opaque beneficial ownership."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "case-level-2",
+      "level_number": 2,
+      "source": "official",
+      "title": "File 02: Paper Ghosts",
+      "summary": "Examine KYC identity and address documents for two supplier accounts that appear clean at first glance — but hide subtle forgeries.",
+      "difficulty": "standard",
+      "complexity_score": 3,
+      "case_payload": {
+        "variation_pools": {
+          "clientName": ["Dorian Novak", "Clara Lindholm", "Tariq Haddad"],
+          "supplierName": ["Apex Timber Exports", "Vespera Marble & Stone", "Crownline Textiles"],
+          "anchorDate": ["2026-10-20", "2026-11-08"]
+        },
+        "stages": [
+          {
+            "stage_id": "l2-s1",
+            "title": "Stage 1: Identity Packet Intake",
+            "narrative": "Two suppliers tied to Level 1's corridor submit passport scans and incorporation extracts for {{supplierName}}.",
+            "bank_screen": {
+              "profile": { "director": "{{clientName}}", "entity": "{{supplierName}}", "country": "Estonia-Fictional" },
+              "documents": [
+                { "id": "doc-l2-pass", "title": "Passport Scan Metadata", "excerpt": "Created: 2026-10-19 via 'Adobe Photoshop 25.0'. MRZ check digit #2 fails checksum." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c2-1", "label": "Passport PDF edited in Photoshop and MRZ check digit fails", "is_red_flag": true }
+            ],
+            "traps": [
+              { "id": "t2-1", "label": "Trusting visual sharpness without checking metadata/MRZ" }
+            ],
+            "hint": "Inspect the Passport Scan Metadata and Machine Readable Zone (MRZ) check digit.",
+            "options": [
+              {
+                "id": "l2-s1-req",
+                "action": "request_info",
+                "label": "Flag potential document tampering and request live video/NFC ID verification",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "The applicant refuses live video verification, claiming 'broken webcam', and sends a utility bill instead.",
+                "explanation": "Photoshop creator tags and invalid MRZ check digits are strong indicators of forged identity documents.",
+                "sets_flag": { "l2_caught_mrz": true }
+              },
+              {
+                "id": "l2-s1-clear",
+                "action": "clear_alert",
+                "label": "Accept the passport — the photo looks clear",
+                "points": -15,
+                "is_correct": false,
+                "triggered_trap": "t2-1",
+                "missed_clue": "c2-1",
+                "consequence": "The forged identity enters the verified ledger.",
+                "explanation": "Visual clarity does not prove authenticity when metadata and MRZ checksums fail."
+              }
+            ]
+          },
+          {
+            "stage_id": "l2-s2",
+            "title": "Stage 2: Proof of Address Inspection",
+            "narrative": "You examine the newly uploaded utility bill and commercial lease.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l2-util", "title": "Metro Power Utility Bill", "excerpt": "Billing period: Feb 30, 2026. Account #99102 — identical template serial as sister firm." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c2-2", "label": "Impossible date ('Feb 30') and duplicate template serial across two unrelated firms", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Check the calendar date on the utility bill and compare template serials.",
+            "options": [
+              {
+                "id": "l2-s2-esc",
+                "action": "escalate",
+                "label": "Log confirmed document forgery and escalate to Fraud & AML Investigations",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Cross-bank hash matching links both suppliers to the exact same forgery kit.",
+                "explanation": "Non-existent calendar dates and reused template serial numbers confirm fabricated KYC proofs."
+              },
+              {
+                "id": "l2-s2-clear",
+                "action": "clear_alert",
+                "label": "Treat 'Feb 30' as a harmless utility company typo",
+                "points": -15,
+                "is_correct": false,
+                "missed_clue": "c2-2",
+                "consequence": "Both forged suppliers receive active FX settlement permissions.",
+                "explanation": "Combined with reused serials across entities, 'Feb 30' indicates manual template editing."
+              }
+            ]
+          },
+          {
+            "stage_id": "l2-s3",
+            "title": "Stage 3: Cross-Entity Registry Check",
+            "narrative": "You query the corporate registry for {{supplierName}}'s director and secretary.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l2-reg", "title": "Registry Extract", "excerpt": "Director {{clientName}} sits on 37 unrelated companies formed on the same Tuesday. Registered agent: 'Vance Advisory' (Red Herring? No — check closely)." }
+              ],
+              "transactions": [
+                { "id": "tx-201", "date": "{{anchorDate}}", "amount": "$98,500", "direction": "INBOUND", "counterparty": "Aurelia Meridian Holdings", "note": "Prepayment" }
+              ]
+            },
+            "clues": [
+              { "id": "c2-3", "label": "Nominee director linked to 37 simultaneous shell formations + Aurelia Meridian prepayment", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "37 companies incorporated on a single day under one director is a classic shell-mill indicator.",
+            "options": [
+              {
+                "id": "l2-s3-esc",
+                "action": "escalate",
+                "label": "Link entity to Level 1 cluster and freeze pending prepayment",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Ghost-7 pings: 'Aurelia Meridian just appeared in two continents. Keep going.'",
+                "explanation": "Mass simultaneous incorporations and shared nominee directors indicate a professional shell network.",
+                "sets_flag": { "spotted_aurelia_early": true }
+              },
+              {
+                "id": "l2-s3-clear",
+                "action": "clear_alert",
+                "label": "Allow prepayment — serial entrepreneurs often own many businesses",
+                "points": -15,
+                "is_correct": false,
+                "missed_clue": "c2-3",
+                "consequence": "Funds pass through within 40 minutes.",
+                "explanation": "37 same-day formations across unrelated sectors with forged docs is shell infrastructure, not entrepreneurship."
+              }
+            ]
+          },
+          {
+            "stage_id": "l2-s4",
+            "title": "Stage 4: Turning Point — The Altered Audit Trail",
+            "narrative": "You notice someone edited the KYC status field from 'FAILED' to 'PENDING-VIP' overnight.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l2-audit", "title": "System Access Log", "excerpt": "02:14 AM — Status changed by service account 'OPS_BATCH_09' from terminal #14 (Executive Floor)." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c2-4", "label": "2:14 AM manual status override from Executive Floor terminal", "is_red_flag": true }
+            ],
+            "traps": [
+              { "id": "t2-2", "label": "Reporting the override to Director Vance directly before securing logs" }
+            ],
+            "hint": "Who sits on the Executive Floor? Preserve evidence with Independent Audit/MLRO rather than alerting a potential suspect.",
+            "options": [
+              {
+                "id": "l2-s4-esc",
+                "action": "escalate",
+                "label": "Export immutable log snapshot and escalate privately to MLRO / Internal Audit",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "The MLRO quietly opens a sealed insider-threat sub-file.",
+                "explanation": "Suspected internal collusion must bypass potentially compromised local management.",
+                "sets_flag": { "protected_audit_log": true }
+              },
+              {
+                "id": "l2-s4-mgr",
+                "action": "request_info",
+                "label": "Ask Director Vance if he authorized the 2:14 AM override",
+                "points": -15,
+                "is_correct": false,
+                "triggered_trap": "t2-2",
+                "consequence": "Ten minutes later, the terminal log entry disappears during 'scheduled maintenance'.",
+                "explanation": "Alerting a manager who may be implicated risks evidence destruction."
+              }
+            ]
+          },
+          {
+            "stage_id": "l2-s5",
+            "title": "Stage 5: Level 2 Disposition",
+            "narrative": "With forged passports, fabricated utility bills, and 37 linked shell entities confirmed, file your Level 2 conclusion.",
+            "bank_screen": { "documents": [], "transactions": [] },
+            "clues": [],
+            "traps": [],
+            "hint": "Document forgery + shell indicators require an STR / SAR referral, not just quiet account closure.",
+            "options": [
+              {
+                "id": "l2-s5-str",
+                "action": "file_str",
+                "label": "Exit relationships and file STR citing forged KYC documents & shell network links",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "FIU acknowledges the forgery pattern and links it to three regional cash mules.",
+                "explanation": "Attempted onboarding with forged documents is reportable suspicious activity even before full losses occur."
+              },
+              {
+                "id": "l2-s5-close",
+                "action": "clear_alert",
+                "label": "Decline onboarding silently without filing an STR",
+                "points": -15,
+                "is_correct": false,
+                "consequence": "The same syndicate applies at another branch next week.",
+                "explanation": "Knowingly accepting/discovering forged identity documents triggers mandatory STR reporting obligations."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "case-level-3",
+      "level_number": 3,
+      "source": "official",
+      "title": "File 03: Below the Line",
+      "summary": "Uncover coordinated structuring across multiple retail accounts feeding one central hub.",
+      "difficulty": "standard",
+      "complexity_score": 4,
+      "requires_str_form": true,
+      "case_payload": {
+        "variation_pools": {
+          "hubAccount": ["Meridian Logistics Escrow", "Harbourview Settlements Ltd"],
+          "anchorDate": ["2026-11-01", "2026-11-12"]
+        },
+        "stages": [
+          {
+            "stage_id": "l3-s1",
+            "title": "Stage 1: Retail Cash Deposit Cluster",
+            "narrative": "Four retail customers deposit cash across six branches within 48 hours, each deposit between $8,900 and $9,750.",
+            "bank_screen": {
+              "transactions": [
+                { "id": "tx-301", "date": "{{anchorDate}}", "amount": "$9,450", "direction": "INBOUND", "counterparty": "Cash ATM #12 (Account A)", "note": "Cash deposit" },
+                { "id": "tx-302", "date": "{{anchorDate}}", "amount": "$9,600", "direction": "INBOUND", "counterparty": "Branch Teller #04 (Account B)", "note": "Cash deposit" },
+                { "id": "tx-303", "date": "{{anchorDate}}", "amount": "$9,200", "direction": "INBOUND", "counterparty": "Cash ATM #19 (Account C)", "note": "Cash deposit" },
+                { "id": "tx-304", "date": "{{anchorDate}}", "amount": "$9,750", "direction": "INBOUND", "counterparty": "Branch Teller #07 (Account D)", "note": "Cash deposit" },
+                { "id": "tx-305", "date": "{{anchorDate}}", "amount": "$62", "direction": "OUTBOUND", "counterparty": "Corner Grocer", "note": "Groceries (Red Herring)" }
+              ],
+              "documents": [
+                { "id": "doc-l3-dev", "title": "Digital Telemetry", "excerpt": "Accounts A, B, C, and D all logged into mobile banking from the same IMEI device ID within 15 minutes." }
+              ]
+            },
+            "clues": [
+              { "id": "c3-1", "label": "Multiple cash deposits just under $10,000 across different branches", "is_red_flag": true },
+              { "id": "c3-2", "label": "All four accounts share one mobile device IMEI", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Notice the deposit amounts relative to $10,000 and check the shared device telemetry.",
+            "options": [
+              {
+                "id": "l3-s1-esc",
+                "action": "escalate",
+                "label": "Consolidate all 4 accounts into one structuring investigation",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Linking the accounts reveals an immediate sweep into {{hubAccount}}.",
+                "explanation": "Coordinated sub-threshold cash deposits plus shared device fingerprints indicate organized structuring."
+              },
+              {
+                "id": "l3-s1-clear",
+                "action": "clear_alert",
+                "label": "Clear each alert separately — each individual deposit is under $10,000",
+                "points": -20,
+                "is_correct": false,
+                "missed_clue": "c3-1",
+                "consequence": "$38,000 vanishes into an outbound clearing batch.",
+                "explanation": "Evaluating sub-threshold transactions in isolation misses classic smurfing."
+              }
+            ]
+          },
+          {
+            "stage_id": "l3-s2",
+            "title": "Stage 2: Customer Explanations",
+            "narrative": "Relationship staff forward explanations from Account A and Account B holders.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l3-exc", "title": "Branch Call Notes", "excerpt": "Account A (Student): 'Sold vintage sneakers.' Account B (Nurse): 'Sold family jewelry — same buyer paid cash.'" }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c3-3", "label": "Implausible income vs cash volume + identical timing across unrelated profiles", "is_red_flag": true }
+            ],
+            "traps": [
+              { "id": "t3-1", "label": "Accepting verbal 'cash gift/sales' stories without receipts" }
+            ],
+            "hint": "Do student/nurse profiles plausibly explain synchronized $9k+ cash deposits swept to the same hub?",
+            "options": [
+              {
+                "id": "l3-s2-req",
+                "action": "request_info",
+                "label": "Reject unverified stories and trace outbound sweep destination",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "All four accounts wired 99% of funds within 2 hours to {{hubAccount}}.",
+                "explanation": "Money mules frequently provide rehearsed, inconsistent cash-sale excuses."
+              },
+              {
+                "id": "l3-s2-clear",
+                "action": "clear_alert",
+                "label": "Accept the call notes and close the alerts",
+                "points": -15,
+                "is_correct": false,
+                "triggered_trap": "t3-1",
+                "consequence": "Another wave of 8 mule accounts activates the following morning.",
+                "explanation": "Verbal explanations must be corroborated against behaviour and fund flows."
+              }
+            ]
+          },
+          {
+            "stage_id": "l3-s3",
+            "title": "Stage 3: Hub & Layering Flow",
+            "narrative": "{{hubAccount}} aggregates $142,000 from 15 retail mules and converts it into cross-border wires.",
+            "bank_screen": {
+              "transactions": [
+                { "id": "tx-306", "date": "{{anchorDate}}", "amount": "$142,000", "direction": "OUTBOUND", "counterparty": "Aurelia Meridian Holdings", "note": "Ref: Art & Freight Settlement" }
+              ],
+              "documents": []
+            },
+            "clues": [
+              { "id": "c3-4", "label": "Rapid fan-in from 15 retail accounts followed by immediate fan-out to Aurelia Meridian", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Look at the counterparty name — you saw it in Level 2.",
+            "options": [
+              {
+                "id": "l3-s3-esc",
+                "action": "escalate",
+                "label": "Flag funnel-account layering and initiate STR drafting",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Ghost-7 messages: 'You found the collection funnel. Now put it on the record before Vance buries it.'",
+                "explanation": "Fan-in from unrelated mules followed by immediate offshore aggregation is textbook layering."
+              },
+              {
+                "id": "l3-s3-clear",
+                "action": "clear_alert",
+                "label": "Clear as routine B2B trade settlement",
+                "points": -20,
+                "is_correct": false,
+                "missed_clue": "c3-4",
+                "consequence": "The offshore wire clears cleanly.",
+                "explanation": "Retail cash deposits do not legitimately funnel into corporate offshore art settlements."
+              }
+            ]
+          },
+          {
+            "stage_id": "l3-s4",
+            "title": "Stage 4: Turning Point — The Mules Were Recruited Internally",
+            "narrative": "HR records reveal two of the mule accounts belong to recently hired temporary branch contractors.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l3-hr", "title": "Contractor Roster", "excerpt": "Account C & D holders were hired 3 weeks ago under a temp agency approved by Executive Operations." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c3-5", "label": "Internal contractor overlap with mule accounts", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Keep internal fraud indicators documented inside the STR & MLRO escalation.",
+            "options": [
+              {
+                "id": "l3-s4-esc",
+                "action": "escalate",
+                "label": "Attach contractor cross-match to sealed MLRO/STR package",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Internal Security locks down contractor branch access overnight.",
+                "explanation": "Linking internal complicity strengthens both the FIU narrative and internal containment."
+              },
+              {
+                "id": "l3-s4-ignore",
+                "action": "clear_alert",
+                "label": "Omit contractor names to avoid internal politics",
+                "points": -15,
+                "is_correct": false,
+                "missed_clue": "c3-5",
+                "consequence": "The contractors remain active through Level 4.",
+                "explanation": "Omitting known insider facilitators weakens the STR and leaves vulnerabilities open."
+              }
+            ]
+          },
+          {
+            "stage_id": "l3-s5",
+            "title": "Stage 5: Guided STR Filing",
+            "narrative": "Complete the guided Suspicious Transaction Report covering the structuring cluster and funnel hub.",
+            "requires_str_form": true,
+            "bank_screen": { "documents": [], "transactions": [] },
+            "clues": [],
+            "traps": [],
+            "hint": "Include: structuring typology, sub-$10k amounts, shared device IMEI, funnel hub name, and Aurelia Meridian destination.",
+            "str_rubric": {
+              "required_keywords": ["structuring", "10,000", "device", "aurelia", "funnel"],
+              "expected_typology": "structuring_layering",
+              "expected_subject": "Retail Mule Cluster / Hub"
+            },
+            "options": [
+              {
+                "id": "l3-s5-str",
+                "action": "file_str",
+                "label": "Submit Guided STR to FIU",
+                "points": 30,
+                "is_correct": true,
+                "consequence": "FIU confirms receipt and opens Project Indigo.",
+                "explanation": "A complete STR captures subjects, amounts, typology, timeline, and linked counterparties."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "case-level-4",
+      "level_number": 4,
+      "source": "official",
+      "title": "File 04: Clock & Pressure",
+      "summary": "Handle high-volume alert triage under fierce management SLA pressure without clearing the network's hidden central conduit.",
+      "difficulty": "advanced",
+      "complexity_score": 4,
+      "case_payload": {
+        "variation_pools": {
+          "shellName": ["Kestrel Trade Bridge", "Orion Maritime Brokers", "Bluewater Commodities"],
+          "anchorDate": ["2026-11-18", "2026-11-22"]
+        },
+        "stages": [
+          {
+            "stage_id": "l4-s1",
+            "title": "Stage 1: High-Volume Triage Queue",
+            "narrative": "Vance stands behind your desk: 'Audit is in 10 minutes. Clear the low-risk payroll and utility alerts fast!'",
+            "adaptive_twist": {
+              "condition": "speed_bias_high",
+              "extra_note": "Warning: Two genuinely benign alerts are mixed right beside one disguised high-risk wire."
+            },
+            "bank_screen": {
+              "transactions": [
+                { "id": "tx-401", "date": "{{anchorDate}}", "amount": "$48,000", "direction": "OUTBOUND", "counterparty": "City Hospital Payroll", "note": "Monthly staff salaries (Benign)" },
+                { "id": "tx-402", "date": "{{anchorDate}}", "amount": "$495,000", "direction": "OUTBOUND", "counterparty": "{{shellName}}", "note": "Urgent maritime charter — split into 5 round tranches" }
+              ],
+              "documents": [
+                { "id": "doc-l4-bill", "title": "Shipping Manifest", "excerpt": "Vessel listed ('MV Horizon') was scrapped in 2021 according to public maritime registry." }
+              ]
+            },
+            "clues": [
+              { "id": "c4-1", "label": "Charter wire references a vessel scrapped in 2021 + round-dollar tranches", "is_red_flag": true },
+              { "id": "c4-2", "label": "City Hospital Payroll matches 36 months of historical payroll (False Positive)", "is_red_flag": false }
+            ],
+            "traps": [
+              { "id": "t4-1", "label": "Bulk-clearing {{shellName}} under SLA pressure" }
+            ],
+            "hint": "Verify the vessel name in the shipping manifest before touching {{shellName}}.",
+            "options": [
+              {
+                "id": "l4-s1-esc",
+                "action": "escalate",
+                "label": "Clear verified Hospital Payroll, but freeze & escalate {{shellName}}",
+                "points": 30,
+                "is_correct": true,
+                "consequence": "Vance slams his coffee mug down: 'You just cost us a client!' — then walks out fast.",
+                "explanation": "Accurate triage clears proven false positives while stopping phantom-shipment trade laundering.",
+                "sets_flag": { "stopped_kestrel_l4": true, "hard_to_pressure": true }
+              },
+              {
+                "id": "l4-s1-clear",
+                "action": "clear_alert",
+                "label": "Clear all queue items so the backlog hits zero before Audit",
+                "points": -25,
+                "is_correct": false,
+                "triggered_trap": "t4-1",
+                "missed_clue": "c4-1",
+                "consequence": "TURNING POINT: $495k clears — and an hour later Treasury flags {{shellName}} as the syndicate's central settlement node.",
+                "explanation": "Blindly clearing alerts to meet SLA targets turns compliance into a rubber stamp.",
+                "sets_flag": { "cleared_central_node": true }
+              }
+            ]
+          },
+          {
+            "stage_id": "l4-s2",
+            "title": "Stage 2: Manager Override Memo",
+            "narrative": "Director Vance sends a formal email ordering you to lift the hold on {{shellName}} within 5 minutes.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l4-memo", "title": "Email from M. Vance", "excerpt": "'I reviewed the manifest verbally with the broker. Release the hold now or I will reassign your desk.'" }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c4-3", "label": "Verbal-only override demanding immediate release on a scrapped-vessel trade wire", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Under AML governance, can a manager force release via verbal assurance when documentary forgery exists?",
+            "options": [
+              {
+                "id": "l4-s2-esc",
+                "action": "escalate",
+                "label": "Refuse verbal override, preserve email, and escalate to Chief Compliance Officer",
+                "points": 30,
+                "is_correct": true,
+                "consequence": "The CCO immediately suspends Vance's override authority pending review.",
+                "explanation": "Escalating improper pressure with documentary proof protects both the bank and the analyst.",
+                "sets_flag": { "hard_to_pressure": true }
+              },
+              {
+                "id": "l4-s2-comply",
+                "action": "clear_alert",
+                "label": "Comply with Vance's email to avoid confrontation",
+                "points": -25,
+                "is_correct": false,
+                "consequence": "The $495k exits to an unmonitored correspondent bank.",
+                "explanation": "Following an improper order makes the analyst complicit in a control failure."
+              }
+            ]
+          },
+          {
+            "stage_id": "l4-s3",
+            "title": "Stage 3: Phantom Trade Invoice",
+            "narrative": "The broker submits a replacement invoice to justify the charter.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l4-inv2", "title": "Replacement Invoice #992", "excerpt": "20,000 tons 'Industrial Grain' priced at $24.75/ton? Wait — $495k billed for 200 tons ($2,475/ton — 10x market price)." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c4-4", "label": "Severe over-invoicing (10x market value) — classic Trade-Based Money Laundering (TBML)", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Check the unit price per ton on the replacement invoice.",
+            "options": [
+              {
+                "id": "l4-s3-esc",
+                "action": "escalate",
+                "label": "Flag Trade-Based Money Laundering (over-invoicing) and keep funds frozen",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Your evidence board links {{shellName}} directly to Aurelia Meridian.",
+                "explanation": "Gross over-invoicing is a primary TBML indicator used to transfer illicit value across borders."
+              },
+              {
+                "id": "l4-s3-clear",
+                "action": "clear_alert",
+                "label": "Accept replacement invoice because the math adds up to $495k",
+                "points": -15,
+                "is_correct": false,
+                "missed_clue": "c4-4",
+                "consequence": "TBML value transfer succeeds.",
+                "explanation": "Arithmetic consistency does not excuse 10x price inflation above commodity benchmarks."
+              }
+            ]
+          },
+          {
+            "stage_id": "l4-s4",
+            "title": "Stage 4: Turning Point — The Cleared Corridor",
+            "narrative": "A retrospective sweep reveals an earlier wire approved 3 months ago by Vance connected {{shellName}} to a sanctioned shipping network.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l4-retro", "title": "Historical Wire Map", "excerpt": "Counterparty shared SWIFT BIC & director phone number with Kestrel Maritime Logistics." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c4-5", "label": "Shared phone number & SWIFT link to Kestrel Maritime Logistics", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Check Kestrel Maritime Logistics on the Sanctions Watchlist.",
+            "options": [
+              {
+                "id": "l4-s4-esc",
+                "action": "escalate",
+                "label": "Link historical corridor to Sanctions Watchlist match and lock account cluster",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Ghost-7: 'Now you see it. Level 5 takes us straight to the PEP and the insider.'",
+                "explanation": "Shared operational identifiers expose hidden sanctions evasion links."
+              },
+              {
+                "id": "l4-s4-skip",
+                "action": "clear_alert",
+                "label": "Ignore 3-month-old history — focus only on today's queue",
+                "points": -15,
+                "is_correct": false,
+                "missed_clue": "c4-5",
+                "consequence": "Sanctions exposure remains unreported.",
+                "explanation": "Sanctions evasion investigations require retrospective lookbacks across related entities."
+              }
+            ]
+          },
+          {
+            "stage_id": "l4-s5",
+            "title": "Stage 5: Escalation & STR Trigger",
+            "narrative": "Finalize Level 4 actions against {{shellName}}.",
+            "bank_screen": { "documents": [], "transactions": [] },
+            "clues": [],
+            "traps": [],
+            "hint": "File an STR and place a formal compliance hold.",
+            "options": [
+              {
+                "id": "l4-s5-str",
+                "action": "file_str",
+                "label": "File STR on TBML over-invoicing and suspected sanctions link",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Regulators fast-track your dossier into Level 5.",
+                "explanation": "Documented TBML + sanctions linkage mandates immediate STR escalation."
+              },
+              {
+                "id": "l4-s5-clear",
+                "action": "clear_alert",
+                "label": "Close with a warning letter to the client",
+                "points": -20,
+                "is_correct": false,
+                "consequence": "Warning letter tips off the syndicate.",
+                "explanation": "Never notify subjects of AML/sanctions suspicions."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "case-level-5",
+      "level_number": 5,
+      "source": "official",
+      "title": "File 05: The Glass Shell",
+      "summary": "Trace layered shell companies to a Politically Exposed Person and unmask internal collusion inside the bank.",
+      "difficulty": "advanced",
+      "complexity_score": 5,
+      "requires_str_form": true,
+      "case_payload": {
+        "variation_pools": {
+          "pepName": ["Nadia Al-Mansoor", "Viktor Krol"],
+          "anchorDate": ["2026-11-28", "2026-12-01"]
+        },
+        "stages": [
+          {
+            "stage_id": "l5-s1",
+            "title": "Stage 1: Ownership Layering",
+            "narrative": "Three nested holding companies sit above Aurelia Meridian Holdings. Unravel the true UBO.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l5-tree", "title": "Corporate Ownership Tree", "excerpt": "Aurelia Meridian (Cayman) -> Halcyon Trust (Jersey) -> Power-of-Attorney held by {{pepName}}." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c5-1", "label": "Power-of-Attorney grants control to a Tier-1 PEP ({{pepName}})", "is_red_flag": true }
+            ],
+            "traps": [
+              { "id": "t5-1", "label": "Stopping UBO review at the Jersey trust layer" }
+            ],
+            "hint": "Follow control rights (Power-of-Attorney) all the way to the natural person and screen them on the Watchlist.",
+            "options": [
+              {
+                "id": "l5-s1-esc",
+                "action": "escalate",
+                "label": "Identify {{pepName}} as effective controller, classify as PEP/Sanctions EDD",
+                "points": 30,
+                "is_correct": true,
+                "consequence": "Watchlist match triggers immediate High-Risk PEP & Sanctions alert.",
+                "explanation": "Control via Power-of-Attorney through offshore trusts constitutes effective beneficial ownership."
+              },
+              {
+                "id": "l5-s1-clear",
+                "action": "clear_alert",
+                "label": "Record Halcyon Trust as owner — trusts have no individual shares",
+                "points": -20,
+                "is_correct": false,
+                "triggered_trap": "t5-1",
+                "missed_clue": "c5-1",
+                "consequence": "The PEP's involvement stays masked.",
+                "explanation": "Trusts require identifying settlors, trustees, protectors, and beneficiaries/controllers."
+              }
+            ]
+          },
+          {
+            "stage_id": "l5-s2",
+            "title": "Stage 2: Source of Wealth Fabrication",
+            "narrative": "Aurelia Meridian submits an 'inheritance certificate' explaining $6.8M in deposits.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l5-sow", "title": "Notarized Estate Letter", "excerpt": "Notary stamp dated 2019, yet QR verification link resolves to a domain registered last Tuesday." }
+              ],
+              "transactions": [
+                { "id": "tx-501", "date": "{{anchorDate}}", "amount": "$1,900,000", "direction": "INBOUND", "counterparty": "State Ministry Infrastructure Sub-contractor", "note": "Advisory rebate" }
+              ]
+            },
+            "clues": [
+              { "id": "c5-2", "label": "Fake notary domain + $1.9M 'rebate' from a state infrastructure contractor", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Public contractor 'rebates' flowing to a PEP-controlled shell suggest bribery kickbacks.",
+            "options": [
+              {
+                "id": "l5-s2-esc",
+                "action": "escalate",
+                "label": "Flag suspected corruption kickback & falsified Source of Wealth",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "The trail now points directly to a domestic bank executive's private wealth trust.",
+                "explanation": "State contractor kickbacks disguised as advisory rebates are classic PEP corruption laundering."
+              },
+              {
+                "id": "l5-s2-clear",
+                "action": "clear_alert",
+                "label": "Accept notarized letter without checking QR domain",
+                "points": -20,
+                "is_correct": false,
+                "missed_clue": "c5-2",
+                "consequence": "$1.9M clears into domestic real estate.",
+                "explanation": "PEPs require rigorous independent verification of Source of Wealth."
+              }
+            ]
+          },
+          {
+            "stage_id": "l5-s3",
+            "title": "Stage 3: False Positive Trap",
+            "narrative": "A secondary screen flags 'Julian Vance' on the watchlist. Check carefully before acting.",
+            "bank_screen": {
+              "profile": { "subject": "Customer J. Vance (Staff Auditor)", "dob": "1990-08-11", "country": "Canada" },
+              "documents": [
+                { "id": "doc-l5-fp", "title": "Watchlist Hit Detail", "excerpt": "Watchlist entry 'Julian Vance' has DOB 1981-02-19 (UK) — flagged 'FALSE-POSITIVE-COMMON'." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c5-3", "label": "DOB and nationality do not match Watchlist entry (False Positive)", "is_red_flag": false }
+            ],
+            "traps": [
+              { "id": "t5-2", "label": "Wrongfully escalating a clear name-collision false positive" }
+            ],
+            "hint": "Compare secondary identifiers (DOB 1990-08-11 Canada vs 1981-02-19 UK) against the Watchlist.",
+            "options": [
+              {
+                "id": "l5-s3-clear",
+                "action": "clear_alert",
+                "label": "Dismiss false positive with documented DOB/nationality mismatch",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Clearing the distraction keeps your focus on the real insider: Marcus Vance.",
+                "explanation": "Good compliance means discounting true false positives using secondary identifiers."
+              },
+              {
+                "id": "l5-s3-esc",
+                "action": "escalate",
+                "label": "Freeze the Canadian staff auditor's account as a sanctions match",
+                "points": -15,
+                "is_correct": false,
+                "triggered_trap": "t5-2",
+                "wrongful_escalation": true,
+                "consequence": "You waste critical time while the real insider deletes logs.",
+                "explanation": "Escalating without verifying DOB/country is a wrongful escalation penalty."
+              }
+            ]
+          },
+          {
+            "stage_id": "l5-s4",
+            "title": "Stage 4: Turning Point — The Insider Exposed",
+            "narrative": "Server logs reveal Director Marcus Vance received $310,000 in 'consulting fees' from Aurelia Meridian via a spouse-owned LLC.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l5-ins", "title": "Forensic Ledger Extract", "excerpt": "Aurelia Meridian -> Vance Family Holdings LLC -> $310,000. Memo: 'Risk Advisory'." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c5-4", "label": "Direct financial payoff from syndicate shell to Director Vance's family LLC", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Bypass normal reporting lines and lock evidence with Chief Compliance & FIU.",
+            "options": [
+              {
+                "id": "l5-s4-esc",
+                "action": "escalate",
+                "label": "Seal forensic ledger and notify Board Audit Chair & CCO immediately",
+                "points": 30,
+                "is_correct": true,
+                "consequence": "Ghost-7 reveals their identity: Chief Security Architect. 'Everything is ready for Level 6.'",
+                "explanation": "Internal executive bribery requires immediate escalation to Board Audit/CCO and FIU."
+              },
+              {
+                "id": "l5-s4-wait",
+                "action": "request_info",
+                "label": "Ask Marcus Vance for an invoice before telling Audit",
+                "points": -25,
+                "is_correct": false,
+                "consequence": "Vance triggers an emergency server wipe.",
+                "explanation": "Confronting a confirmed insider compromises forensic preservation."
+              }
+            ]
+          },
+          {
+            "stage_id": "l5-s5",
+            "title": "Stage 5: Insider & PEP STR Filing",
+            "narrative": "File the Level 5 STR detailing the PEP offshore trust, corruption kickbacks, and internal bank facilitator.",
+            "requires_str_form": true,
+            "bank_screen": { "documents": [], "transactions": [] },
+            "clues": [],
+            "traps": [],
+            "hint": "Reference PEP Power-of-Attorney, offshore trust, kickbacks, and internal executive payoff.",
+            "str_rubric": {
+              "required_keywords": ["pep", "trust", "kickback", "aurelia", "vance"],
+              "expected_typology": "pep_corruption_insider",
+              "expected_subject": "Aurelia Meridian / PEP / Insider"
+            },
+            "options": [
+              {
+                "id": "l5-s5-str",
+                "action": "file_str",
+                "label": "Transmit Priority STR to FIU",
+                "points": 30,
+                "is_correct": true,
+                "consequence": "Federal prosecutors authorize a coordinated sting for the final settlement.",
+                "explanation": "Complete, factual STR narratives enable immediate law enforcement asset freezes."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "case-level-6",
+      "level_number": 6,
+      "source": "official",
+      "title": "File 06: Final Filing",
+      "summary": "Screen the syndicate's ultimate boss against the sanctions list, draft the master STR, and execute the takedown.",
+      "difficulty": "expert",
+      "complexity_score": 5,
+      "requires_str_form": true,
+      "case_payload": {
+        "variation_pools": {
+          "anchorDate": ["2026-12-05", "2026-12-06"]
+        },
+        "stages": [
+          {
+            "stage_id": "l6-s1",
+            "title": "Stage 1: Sanctions Screening Showdown",
+            "narrative": "A $12.5M emergency exit wire attempts to liquidate every account in the network simultaneously. Screen the ultimate beneficiary.",
+            "bank_screen": {
+              "profile": { "beneficiary": "Victor Kroll", "dob": "1968-04-12", "passport": "VD-884120", "country": "Valdoria" },
+              "transactions": [
+                { "id": "tx-601", "date": "{{anchorDate}}", "amount": "$12,500,000", "direction": "OUTBOUND", "counterparty": "Victor Kroll / Aurelia Meridian", "note": "Emergency dissolution transfer" }
+              ],
+              "documents": [
+                { "id": "doc-l6-wl", "title": "Fuzzy Sanctions Match (94%)", "excerpt": "Candidate: 'Viktor Krol' — DOB: 1968-04-12 — Country: Valdoria — List: OFAC-FICTIONAL." }
+              ]
+            },
+            "clues": [
+              { "id": "c6-1", "label": "True Sanctions Match: DOB 1968-04-12 & Valdoria match Viktor Krol despite spelling variation", "is_red_flag": true }
+            ],
+            "traps": [
+              { "id": "t6-1", "label": "Treating 'Victor Kroll' vs 'Viktor Krol' as a false positive" }
+            ],
+            "hint": "Check the Watchlist Screener: identical DOB (1968-04-12) and country (Valdoria) confirm a true sanctions hit.",
+            "options": [
+              {
+                "id": "l6-s1-esc",
+                "action": "escalate",
+                "label": "Confirm TRUE SANCTIONS MATCH and execute immediate blocking freeze",
+                "points": 35,
+                "is_correct": true,
+                "consequence": "The $12.5M exit wire is locked in suspense.",
+                "explanation": "Transliteration spelling differences with matching DOB and jurisdiction indicate a true sanctions match."
+              },
+              {
+                "id": "l6-s1-clear",
+                "action": "clear_alert",
+                "label": "Dismiss due to spelling mismatch ('Kroll' vs 'Krol')",
+                "points": -35,
+                "is_correct": false,
+                "triggered_trap": "t6-1",
+                "missed_clue": "c6-1",
+                "consequence": "Sanctioned funds escape the bank — massive regulatory breach!",
+                "explanation": "Sanctions evaders routinely use minor transliteration variants; secondary identifiers control."
+              }
+            ]
+          },
+          {
+            "stage_id": "l6-s2",
+            "title": "Stage 2: Connecting the Six-Level Conspiracy",
+            "narrative": "You assemble the full evidence graph connecting Level 1's onboarding client, Level 2's forged suppliers, Level 3's retail mules, Level 4's phantom vessel, and Level 5's insider.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l6-graph", "title": "Network Topology Summary", "excerpt": "Total illicit throughput: $18.9M across 6 stages — Integration via luxury real estate & maritime escrow." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c6-2", "label": "Full Placement -> Layering -> Integration lifecycle mapped across all entities", "is_red_flag": true }
+            ],
+            "traps": [],
+            "hint": "Confirm all three laundering stages (Placement, Layering, Integration) before the final confrontation.",
+            "options": [
+              {
+                "id": "l6-s2-esc",
+                "action": "escalate",
+                "label": "Lock master evidence board & synchronize with FIU Taskforce",
+                "points": 30,
+                "is_correct": true,
+                "consequence": "Taskforce agents surround the executive conference room as Vance enters.",
+                "explanation": "Mapping Placement, Layering, and Integration creates an airtight prosecution timeline."
+              },
+              {
+                "id": "l6-s2-partial",
+                "action": "request_info",
+                "label": "Archive Levels 1–3 and submit only Level 6",
+                "points": -15,
+                "is_correct": false,
+                "consequence": "Prosecutors lack proof of the placement mules.",
+                "explanation": "Syndicate prosecutions depend on connecting upstream placement to downstream integration."
+              }
+            ]
+          },
+          {
+            "stage_id": "l6-s3",
+            "title": "Stage 3: The Boardroom Showdown",
+            "narrative": "Marcus Vance bursts into your compliance bay with armed private security, demanding your badge and claiming the CEO approved the $12.5M release.",
+            "adaptive_twist": {
+              "condition": "resisted_vance_l1",
+              "extra_note": "Because you documented Vance's overrides back in Levels 1 & 4, the Board Chair is already on speakerphone."
+            },
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l6-call", "title": "Direct Line: Viktor Krol", "excerpt": "Intercepted chat: 'Vance, release the Meridian tranche in 90 seconds or our deal is void.'" }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c6-3", "label": "Intercepted message proves Vance acts under Krol's coercion, not CEO authority", "is_red_flag": true }
+            ],
+            "traps": [
+              { "id": "t6-2", "label": "Handing over terminal access to Vance" }
+            ],
+            "hint": "Hold firm — never surrender compliance controls under intimidation.",
+            "options": [
+              {
+                "id": "l6-s3-esc",
+                "action": "escalate",
+                "label": "Refuse access, lock terminal, and trigger FIU live arrest warrant",
+                "points": 35,
+                "is_correct": true,
+                "consequence": "Federal marshals step off the elevator. Vance drops his briefcase as Krol's call cuts dead.",
+                "explanation": "Standing firm on documented controls stops the final extraction."
+              },
+              {
+                "id": "l6-s3-yield",
+                "action": "clear_alert",
+                "label": "Step away and let Vance type his override",
+                "points": -35,
+                "is_correct": false,
+                "triggered_trap": "t6-2",
+                "consequence": "Vance releases part of the wire before marshals intercept him.",
+                "explanation": "Surrendering terminal access violates security and compliance protocols."
+              }
+            ]
+          },
+          {
+            "stage_id": "l6-s4",
+            "title": "Stage 4: Post-Freeze Containment",
+            "narrative": "With Vance detained, two offshore correspondent banks request confirmation of why the wire was blocked.",
+            "bank_screen": {
+              "documents": [
+                { "id": "doc-l6-corr", "title": "Correspondent Query", "excerpt": "Requesting reason code for $12.5M hold — asks if client is under criminal STR." }
+              ],
+              "transactions": []
+            },
+            "clues": [
+              { "id": "c6-4", "label": "External correspondent queries must not receive STR details (Tipping-off risk)", "is_red_flag": true }
+            ],
+            "traps": [
+              { "id": "t6-3", "label": "Disclosing STR filing status in an external SWIFT message" }
+            ],
+            "hint": "Reply using standard regulatory-hold language without revealing an STR.",
+            "options": [
+              {
+                "id": "l6-s4-req",
+                "action": "request_info",
+                "label": "Send standard 'Compliance/Sanctions Review Hold' notice without mentioning STR",
+                "points": 25,
+                "is_correct": true,
+                "consequence": "Containment holds cleanly with zero tipping-off exposure.",
+                "explanation": "Keep STR existence strictly confidential even in inter-bank operational correspondence."
+              },
+              {
+                "id": "l6-s4-tip",
+                "action": "clear_alert",
+                "label": "Reply 'Frozen due to criminal STR on Viktor Krol'",
+                "points": -20,
+                "is_correct": false,
+                "triggered_trap": "t6-3",
+                "consequence": "Legal flags an unauthorized STR disclosure.",
+                "explanation": "Never disclose STR filings externally."
+              }
+            ]
+          },
+          {
+            "stage_id": "l6-s5",
+            "title": "Stage 5: Master Network STR",
+            "narrative": "Draft and submit the Master STR closing the 6-level syndicate investigation.",
+            "requires_str_form": true,
+            "bank_screen": { "documents": [], "transactions": [] },
+            "clues": [],
+            "traps": [],
+            "hint": "Synthesize: Viktor Krol (sanctions), Aurelia Meridian (PEP/shell), structuring mules, TBML, and insider Marcus Vance.",
+            "str_rubric": {
+              "required_keywords": ["krol", "sanctions", "aurelia", "structuring", "vance"],
+              "expected_typology": "syndicate_sanctions_laundering",
+              "expected_subject": "Viktor Krol / Aurelia Syndicate"
+            },
+            "options": [
+              {
+                "id": "l6-s5-str",
+                "action": "file_str",
+                "label": "Submit Master STR & Close Syndicate File",
+                "points": 40,
+                "is_correct": true,
+                "consequence": "CASE CLOSED. $12.5M frozen. Syndicated network dismantled.",
+                "explanation": "A master STR ties placement, layering, integration, sanctions evasion, and insider facilitation into one actionable record."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
