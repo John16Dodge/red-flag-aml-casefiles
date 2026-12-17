@@ -384,6 +384,21 @@ class SupabaseStore {
     });
   }
 
+  async registerSupabaseUser({ email, password, displayName }) {
+    const normalized = String(email || '').trim().toLowerCase();
+    if (!normalized || !password || password.length < 8) {
+      throw new Error('Valid email and password (8+ characters) are required.');
+    }
+    const { data, error } = await this.client.auth.admin.createUser({
+      email: normalized,
+      password,
+      email_confirm: true,
+      user_metadata: { display_name: displayName || 'Analyst' }
+    });
+    if (error) throw new Error(error.message);
+    return { user: data.user };
+  }
+
   async getUserFromToken(token) {
     const { data, error } = await this.client.auth.getUser(token);
     if (error || !data?.user) return null;
@@ -619,6 +634,6 @@ class SupabaseStore {
   }
 }
 
-export function createStore() {
-  return env.useSupabase ? new SupabaseStore() : new MemoryStore();
+export function createStore(forceMemory = false) {
+  return !forceMemory && env.useSupabase ? new SupabaseStore() : new MemoryStore();
 }
