@@ -1,21 +1,27 @@
 import { Router } from 'express';
-import { env } from '../config/env.js';
 import { stripHtmlAndScripts } from '../security/sanitizer.js';
 
 export function createAuthRouter(store, { requireAuth, authLimiter }) {
   const router = Router();
 
-  // Local demo authentication endpoints (used only when Supabase credentials are not configured)
+  // Unified registration (MemoryStore in demo mode, or Supabase Admin createUser to avoid free-tier email rate limits)
   router.post('/auth/register', authLimiter, async (req, res) => {
-    if (env.useSupabase) {
-      return res.status(400).json({ error: 'Use Supabase Auth client when SUPABASE_URL is configured.' });
-    }
     try {
-      const displayName = stripHtmlAndScripts(req.body?.displayName || 'Analyst').slice(0, 40);
+      const displayName = stripHtmlAndScripts(req.body?.displayName || 'Analyst').slice(0, 40) || 'Analyst';
+      if (store.mode === 'supabase') {
+        const result = await store.registerSupabaseUser({
+          email: req.body?.email,
+          password: req.body?.password,
+          displayName
+        });
+        await store.logEvent(result.user.id, 'user_registered', { mode: 'supabase' });
+        return res.status(201).json(result);
+      }
+
       const result = await store.registerLocalUser({
         email: req.body?.email,
         password: req.body?.password,
-        displayName: displayName || 'Analyst'
+        displayName
       });
       await store.logEvent(result.user.id, 'user_registered', { mode: 'memory' });
       return res.status(201).json(result);
@@ -25,7 +31,7 @@ export function createAuthRouter(store, { requireAuth, authLimiter }) {
   });
 
   router.post('/auth/login', authLimiter, async (req, res) => {
-    if (env.useSupabase) {
+    if (store.mode === 'supabase') {
       return res.status(400).json({ error: 'Use Supabase Auth client when SUPABASE_URL is configured.' });
     }
     try {
@@ -40,7 +46,7 @@ export function createAuthRouter(store, { requireAuth, authLimiter }) {
   });
 
   router.post('/auth/reset-password', authLimiter, async (req, res) => {
-    if (env.useSupabase) {
+    if (store.mode === 'supabase') {
       return res.status(400).json({ error: 'Use Supabase Auth resetPasswordForEmail on the client.' });
     }
     return res.json({
