@@ -121,10 +121,22 @@ export function createGameRouter(store, { requireAuth, optionalAuth }) {
     res.json({ cases: safeCases });
   });
 
+  async function resolveLevel1Case() {
+    const [levels, cases] = await Promise.all([store.getLevels(false), store.listCases()]);
+    const level1 = levels.find((l) => l.level_number === 1) || null;
+    const level1Case =
+      cases.find(
+        (c) =>
+          (level1 && c.level_id === level1.id) ||
+          c.level_number === 1 ||
+          c.id === 'case-level-1'
+      ) || null;
+    return { level1, level1Case };
+  }
+
   // Limited Guest Mode for Level 1 (FR-4) — no DB persistence, progress saved locally in client
   router.get('/guest/level1', async (req, res) => {
-    const cases = await store.listCases();
-    const level1Case = cases.find((c) => c.level_number === 1 || c.id === 'case-level-1');
+    const { level1Case } = await resolveLevel1Case();
     if (!level1Case) return res.status(404).json({ error: 'Level 1 case unavailable.' });
 
     const seed = Number(req.query.seed) || crypto.randomInt(10000, 999999);
@@ -143,10 +155,7 @@ export function createGameRouter(store, { requireAuth, optionalAuth }) {
 
   router.post('/guest/level1/complete', async (req, res) => {
     const { seed, decisions = [], elapsed_sec = 60, timer_limit_sec = 540 } = req.body || {};
-    const cases = await store.listCases();
-    const level1Case = cases.find((c) => c.level_number === 1 || c.id === 'case-level-1');
-    const levels = await store.getLevels(false);
-    const level1 = levels.find((l) => l.level_number === 1);
+    const { level1, level1Case } = await resolveLevel1Case();
     if (!level1Case) return res.status(404).json({ error: 'Level 1 case unavailable.' });
 
     const instantiated = instantiateCasePayload(level1Case.case_payload, Number(seed) || 424242);
